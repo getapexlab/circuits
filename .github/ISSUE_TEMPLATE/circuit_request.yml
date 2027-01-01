@@ -1,0 +1,42 @@
+name: Circuit Request
+description: Request a new circuit, kart track, or open stage to be added to ApexLab.
+title: "[Circuit] "
+labels: ["circuit-request"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Circuit Name
+      placeholder: e.g. Okayama International Circuit
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country & Region
+      placeholder: e.g. JP — Mimasaka, Okayama
+    validations:
+      required: true
+  - type: dropdown
+    id: track_type
+    attributes:
+      label: Course Type
+      options:
+        - Closed Circuit
+        - Kart Track
+        - Point-to-Point Open Stage (Hillclimb / Touge / Rally)
+    validations:
+      required: true
+  - type: input
+    id: osm_link
+    attributes:
+      label: OpenStreetMap or Coordinates Link
+      description: Link to the track on openstreetmap.org or Google Maps coordinates.
+      placeholder: https://www.openstreetmap.org/way/...
+  - type: textarea
+    id: layouts
+    attributes:
+      label: Layouts & Driving Direction
+      description: List the layout names, official lengths, and driving direction (CW / CCW / P2P).
+      placeholder: |
+        - Full Course (~3,703 m, CW)

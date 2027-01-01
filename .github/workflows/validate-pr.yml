@@ -1,0 +1,35 @@
+name: Validate Circuits
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify circuit geometry and schema
+        run: python3 tools/verify_circuits.py --svg preview.svg
+
+      - name: Dry-run OTA build
+        run: python3 tools/build_ota.py --out dist
+
+      - name: Upload silhouette preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: circuit-preview-svg
+          path: preview.svg
+          retention-days: 7
